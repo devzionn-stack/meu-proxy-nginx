@@ -1,15 +1,17 @@
-version: '3.8'
-
 services:
   nginx-proxy:
     image: nginx:alpine
     container_name: nginx_master
     restart: always
     ports:
+      # O Nginx assume o controle total das portas web do servidor
       - "80:80"
+      - "443:443" 
     volumes:
+      # Puxa o arquivo de configuração de roteamento
       - ./nginx.conf:/etc/nginx/nginx.conf:ro
     networks:
+      # Conecta na nossa ponte
       - rede-proxy
 
 networks:
